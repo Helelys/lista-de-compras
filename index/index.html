@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Lista de Compras</h1>
+            <div class="header-actions">
+                <select id="sortSelect" class="sort-select">
+                    <option value="name">Ordenar por Nome</option>
+                    <option value="category">Ordenar por Categoria</option>
+                    <option value="status">Ordenar por Status</option>
+                </select>
+                <button id="clearAllBtn" class="btn btn-danger">Limpar Lista</button>
+            </div>
+        </header>
+
+        <form id="addItemForm" class="add-item-form">
+            <div class="form-row">
+                <input type="text" id="itemName" placeholder="Nome do item" maxlength="50" required>
+                <select id="itemCategory" required>
+                    <option value="">Categoria</option>
+                    <option value="Frutas e Verduras">Frutas e Verduras</option>
+                    <option value="Carnes">Carnes</option>
+                    <option value="Laticínios">Laticínios</option>
+                    <option value="Padaria">Padaria</option>
+                    <option value="Limpeza">Limpeza</option>
+                    <option value="Higiene">Higiene</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="number" id="itemQuantity" placeholder="Quantidade" min="1" value="1" required>
+                <button type="submit" class="btn btn-primary">Adicionar</button>
+            </div>
+        </form>
+
+        <div class="total-section">
+            <div class="total-display">
+                <span class="total-label">Total Comprado:</span>
+                <span id="totalAmount" class="total-amount">R$ 0,00</span>
+            </div>
+        </div>
+
+        <div class="lists-container">
+            <div class="list-section">
+                <h2>Itens para Comprar</h2>
+                <ul id="pendingList" class="shopping-list"></ul>
+                <div id="emptyPendingMessage" class="empty-message">
+                    Nenhum item na lista
+                </div>
+            </div>
+
+            <div class="list-section bought-section">
+                <h2>Itens Comprados</h2>
+                <ul id="boughtList" class="shopping-list bought-list"></ul>
+                <div id="emptyBoughtMessage" class="empty-message">
+                    Nenhum item comprado ainda
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para edição de item -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Item</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editItemForm">
+                <div class="form-group">
+                    <label for="editItemName">Nome:</label>
+                    <input type="text" id="editItemName" maxlength="50" required>
+                </div>
+                <div class="form-group">
+                    <label for="editItemCategory">Categoria:</label>
+                    <select id="editItemCategory" required>
+                        <option value="Frutas e Verduras">Frutas e Verduras</option>
+                        <option value="Carnes">Carnes</option>
+                        <option value="Laticínios">Laticínios</option>
+                        <option value="Padaria">Padaria</option>
+                        <option value="Limpeza">Limpeza</option>
+                        <option value="Higiene">Higiene</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editItemQuantity">Quantidade:</label>
+                    <input type="number" id="editItemQuantity" min="1" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para inserir preço -->
+    <div id="priceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Inserir Preço</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="priceForm">
+                <div class="form-group">
+                    <label for="itemPrice">Preço pago (R$):</label>
+                    <input type="number" id="itemPrice" step="0.01" min="0" placeholder="0,00" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelPrice">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Confirmar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
